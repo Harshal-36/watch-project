@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CHRONOS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'authApp/styles/login.css' %}">
+</head>
+<body class="saas-auth-bg">
+
+<div class="auth-brand-nav">
+    <a href="{% url 'home' %}" class="saas-logo text-decoration-none">
+        <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #111827; font-size: 1.5rem; letter-spacing: -1px;">
+            CHRONOS<span class="text-primary">.</span>
+        </span>
+    </a>
+</div>
+
+<div class="auth-wrapper d-flex align-items-center justify-content-center">
+    <div class="saas-auth-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <h2 class="saas-auth-title fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif; color: #111827;">Welcome back</h2>
+            <p class="text-muted small">Enter your credentials to access your account</p>
+        </div>
+
+        {% if messages %}
+        <div class="messages-wrapper mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show border-0 shadow-sm"
+                     role="alert"
+                     style="border-radius: 10px; font-size: 0.85rem; {% if message.tags == 'success' %}background-color: #f0fdf4; color: #166534; border-left: 4px solid #16a34a !important;{% else %}background-color: #fef2f2; color: #991b1b; border-left: 4px solid #dc2626 !important;{% endif %}">
+
+                    <div class="d-flex align-items-center">
+                        <i class="bi {% if message.tags == 'success' %}bi-check-circle-fill{% else %}bi-exclamation-circle-fill{% endif %} me-2"></i>
+                        <span>{{ message }}</span>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" style="font-size: 0.6rem;"></button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold small text-uppercase" style="letter-spacing: 0.5px; color: #4b5563;">Username</label>
+                <input type="text" class="form-control saas-input border-secondary-subtle" name="username" placeholder="Enter your username" required autocomplete="off">
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                    <label class="form-label fw-semibold small text-uppercase" style="letter-spacing: 0.5px; color: #4b5563;">Password</label>
+                    <a href="{% url 'forget' %}" class="text-primary text-decoration-none fw-semibold small">Forgot password?</a>
+                </div>
+                <input type="password" class="form-control saas-input border-secondary-subtle" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 mt-3 fw-bold shadow-sm" style="background-color: #0061ff; border: none; border-radius: 8px;">
+                Sign in
+            </button>
+        </form>
+
+        <div class="mt-4 text-center">
+            <p class="text-muted small mb-0">
+                Don’t have an account? <a href="/auth/register/" class="text-primary fw-bold text-decoration-none">Create an account</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

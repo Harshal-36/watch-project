@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CHRONOS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'authApp/styles/register.css' %}">
+</head>
+<body class="saas-auth-bg">
+
+<div class="auth-brand-nav">
+    <a href="{% url 'home' %}" class="saas-logo text-decoration-none">
+        CHRONOS<span class="dot">.</span>
+    </a>
+</div>
+
+<div class="container auth-wrapper d-flex align-items-center justify-content-center px-3">
+    <div class="saas-auth-card w-100 p-4 p-md-5 my-5">
+        <div class="text-center mb-4">
+            <h2 class="saas-auth-title">Create account</h2>
+            <p class="saas-auth-subtext">Join our community of horology enthusiasts</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="alert alert-danger py-2 px-3 small rounded-3 mb-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> Please fix the errors below.
+            </div>
+        {% endif %}
+
+        {% for err in form.non_field_errors %}
+            <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3">{{ err }}</div>
+        {% endfor %}
+
+        <form method="post" action="{% url 'register' %}" novalidate>
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label saas-label">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}<div class="text-danger x-small mt-1">{{ form.username.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label saas-label">Email Address</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger x-small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6 mb-3">
+                    <label class="form-label saas-label">Password</label>
+                    {{ form.password1 }}
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <label class="form-label saas-label">Confirm Password</label>
+                    {{ form.password2 }}
+                </div>
+            </div>
+
+            <div class="password-rules-box p-3 mb-4 rounded-3">
+                <ul class="list-unstyled mb-0">
+                    <li><i class="bi bi-check2-circle text-primary me-2"></i>Minimum 8 characters</li>
+                    <li><i class="bi bi-check2-circle text-primary me-2"></i>Can't be too similar to username/email</li>
+                    <li><i class="bi bi-check2-circle text-primary me-2"></i>Can't be entirely numeric</li>
+                </ul>
+            </div>
+
+            {% if form.password1.errors or form.password2.errors %}
+                <div class="alert alert-warning x-small mb-4 border-0 shadow-sm">
+                    {% for err in form.password1.errors %}<div>{{ err }}</div>{% endfor %}
+                    {% for err in form.password2.errors %}<div>{{ err }}</div>{% endfor %}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary-saas w-100 py-3 shadow-sm">
+                Register Account
+            </button>
+        </form>
+
+        <div class="auth-footer-note mt-4 text-center">
+            Already have an account? <a href="/auth/login/" class="saas-blue-link">Sign in</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

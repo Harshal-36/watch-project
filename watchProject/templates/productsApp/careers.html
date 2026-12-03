@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Careers | Time & Co</title>
+{% endblock %}
+
+{% block link %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'productsApp/styles/careers.css' %}">
+{% endblock %}
+
+{% block hero %}
+
+<!-- HERO -->
+<section class="careers-hero">
+  <div class="careers-hero-overlay">
+    <h1>Careers at Time & Co</h1>
+    <p>Build timeless experiences with us</p>
+  </div>
+</section>
+
+<!-- TEAM IMAGE -->
+<section class="careers-image-section">
+  <div class="container">
+    <img src="{% static 'images/careers-team.jpg' %}"
+         alt="Life at Time & Co"
+         class="img-fluid rounded shadow">
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="careers-section">
+  <div class="container">
+
+    <!-- INTRO -->
+    <div class="text-center mb-5">
+      <h3>Join Our Team</h3>
+      <p class="careers-intro">
+        At Time & Co, we blend craftsmanship with innovation.
+        We are always looking for passionate individuals who value precision,
+        design, and excellence.
+      </p>
+    </div>
+
+    <!-- JOB CARDS -->
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+        <div class="career-card">
+          <h5>Product Designer</h5>
+          <p class="location">Mumbai · Full Time</p>
+          <p>
+            Design elegant watch concepts and collaborate with engineering
+            teams to bring ideas to life.
+          </p>
+          <a href="#" class="btn btn-gold">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="career-card">
+          <h5>Marketing Executive</h5>
+          <p class="location">Remote · Full Time</p>
+          <p>
+            Drive brand storytelling, digital campaigns,
+            and customer engagement strategies.
+          </p>
+          <a href="#" class="btn btn-gold">Apply Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="career-card">
+          <h5>Customer Support Specialist</h5>
+          <p class="location">Pune · Full Time</p>
+          <p>
+            Provide world-class customer support and help build
+            long-lasting relationships.
+          </p>
+          <a href="#" class="btn btn-gold">Apply Now</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

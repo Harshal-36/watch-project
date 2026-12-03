@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments (Virtualenv, venv, .env)
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Django specific
+db.sqlite3
+*.log
+local_settings.py
+static_collected/
+media/
+
+# VS Code settings
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.cache
+.pytest_cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+.idea/
+.venv/
+__pycache__/
+*.pyc

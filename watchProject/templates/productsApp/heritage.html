@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Heritage | CHRONOS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'productsApp/styles/heritage.css' %}">
+{% endblock %}
+
+{% block hero %}
+<section class="heritage-hero d-flex align-items-center justify-content-center">
+    <div class="container text-center">
+        <span class="badge-saas mb-3">SINCE 1994</span>
+        <h1 class="display-3 fw-bold hero-saas-title">A Legacy of Precision</h1>
+        <p class="hero-saas-subtitle mx-auto">Combining traditional horology with a modern digital soul.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center py-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="pe-lg-5">
+                <h2 class="section-saas-heading mb-4">The Art of Analog</h2>
+                <p class="saas-text mb-4">In a digital age, we choose the click of a gear and the sweep of a hand. Our heritage is rooted in the belief that a watch is more than a tool—it is a masterpiece of engineering designed for the next generation.</p>
+                <a href="/shop/" class="btn btn-primary-saas">Explore Collections</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="image-wrapper-saas">
+                <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&q=80&w=800" class="img-fluid" alt="Watch craftsmanship">
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-wrapper py-5 mt-5">
+        <div class="text-center mb-5">
+            <h2 class="section-saas-heading">Our Evolution</h2>
+            <div class="divider-saas mx-auto"></div>
+        </div>
+
+        <div class="timeline-saas-grid">
+            <div class="timeline-saas-item">
+                <div class="year-badge">1994</div>
+                <h5 class="fw-bold mt-3">The Workshop</h5>
+                <p class="saas-text small">The first Chronos workshop opens in a small district, dedicated to hand-assembled mechanics.</p>
+            </div>
+            <div class="timeline-saas-item">
+                <div class="year-badge">2010</div>
+                <h5 class="fw-bold mt-3">Innovation</h5>
+                <p class="saas-text small">Introduction of our signature automatic movement, setting a new standard in durability.</p>
+            </div>
+            <div class="timeline-saas-item">
+                <div class="year-badge">2026</div>
+                <h5 class="fw-bold mt-3">Digital Shift</h5>
+                <p class="saas-text small">Redefining luxury for a new generation by blending heritage with modern tech experiences.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "staffApp/base.html" %}
+{% load static %}
+
+{% block title %}Staff Dashboard | CHRONOS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'staffApp/styles/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="mb-5">
+        <h2 class="saas-page-title m-0">System Overview</h2>
+        <p class="text-muted">Monitor your platform's growth and inventory status.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="insight-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-box blue">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <span class="insight-label">Total Users</span>
+                    </div>
+                    <div class="d-flex align-items-baseline">
+                        <h3 class="insight-number">{{ user_count }}</h3>
+                        <span class="ms-2 text-success small fw-bold">Active Members</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="insight-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="icon-box cobalt">
+                            <i class="bi bi-watch"></i>
+                        </div>
+                        <span class="insight-label">Total Products</span>
+                    </div>
+                    <div class="d-flex align-items-baseline">
+                        <h3 class="insight-number">{{ product_count }}</h3>
+                        <span class="ms-2 text-muted small">In Collection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="saas-action-card p-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-1">Inventory Management</h5>
+                <p class="text-muted small mb-md-0">Ready to expand the collection? Add new timepieces to the store.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{% url 'add_product' %}" class="btn btn-primary-saas px-4">
+                    <i class="bi bi-plus-lg me-2"></i> Add Product
+                </a>
+                <a href="{% url 'manage_products' %}" class="btn btn-outline-secondary btn-sm ms-2">View List</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

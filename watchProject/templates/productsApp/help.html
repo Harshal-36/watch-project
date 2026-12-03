@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Help & Support | CHRONOS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'productsApp/styles/help.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="saas-help-hero d-flex align-items-center">
+  <div class="container text-center mt-5">
+    <span class="badge-saas mb-3">KNOWLEDGE BASE</span>
+    <h1 class="display-4 fw-bold saas-title">How can we help?</h1>
+    <p class="saas-subtitle mx-auto">Find answers to common questions about our timepieces and services.</p>
+  </div>
+</section>
+
+<section class="saas-help-section py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="section-saas-heading mb-4 text-center text-lg-start">Frequently Asked Questions</h2>
+
+        <div class="faq-accordion">
+          <div class="faq-card mb-3">
+            <h5 class="faq-question">How long does delivery take?</h5>
+            <p class="faq-answer">Orders are typically delivered within 5–7 business days depending on your location. You will receive a notification as soon as your package leaves our workshop.</p>
+          </div>
+
+          <div class="faq-card mb-3">
+            <h5 class="faq-question">Do your watches come with a warranty?</h5>
+            <p class="faq-answer">Yes, every CHRONOS timepiece includes a 2-year international warranty covering manufacturing defects.</p>
+          </div>
+
+          <div class="faq-card mb-3">
+            <h5 class="faq-question">Can I return or exchange a watch?</h5>
+            <p class="faq-answer">We accept returns or exchanges within 7 days of delivery, provided the watch is in its original, unused condition with all protective films intact.</p>
+          </div>
+
+          <div class="faq-card mb-3">
+            <h5 class="faq-question">How can I track my order?</h5>
+            <p class="faq-answer">Once your order ships, an automated email will be sent to you containing your tracking number and a direct link to follow the shipment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="saas-help-cta py-5">
+  <div class="container text-center">
+    <div class="cta-inner-card p-5">
+      <h3 class="fw-bold">Still need assistance?</h3>
+      <p class="text-muted">Our dedicated support team is available to help with technical or order-related queries.</p>
+      <a href="{% url 'contact' %}" class="btn btn-primary-saas mt-3 px-5 py-3">Contact Support</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

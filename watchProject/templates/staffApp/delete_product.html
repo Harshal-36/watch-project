@@ -1,0 +1,41 @@
+{% extends "staffApp/base.html" %}
+{% load static %}
+
+{% block title %}Confirm Deletion | CHRONOS Staff{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="delete-confirm-card p-5 bg-white border rounded-4 shadow-sm">
+            <div class="text-center mb-4">
+                <div class="warning-icon-box mb-3">
+                    <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+                </div>
+                <h2 class="fw-bold text-dark">Confirm Deletion</h2>
+                <p class="text-muted">Are you sure you want to permanently remove this timepiece from the inventory?</p>
+            </div>
+
+            <div class="d-flex align-items-center p-3 mb-4 bg-light rounded-3 border">
+                <img src="{{ watch.watch_image.url }}" class="rounded me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                <div>
+                    <h5 class="mb-1 fw-bold">{{ watch.watch_name }}</h5>
+                    <p class="mb-0 small text-muted">ID: #00{{ watch.id }} | {{ watch.material }}</p>
+                    <p class="mb-0 fw-bold text-primary">₹{{ watch.price }}</p>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="d-grid gap-3">
+                    <button type="submit" class="btn btn-danger py-3 fw-bold">
+                        <i class="bi bi-trash3 me-2"></i> PERMANENTLY DELETE
+                    </button>
+                    <a href="{% url 'manage_products' %}" class="btn btn-outline-secondary py-3 fw-bold">
+                        CANCEL & GO BACK
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

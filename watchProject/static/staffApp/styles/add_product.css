@@ -1,0 +1,115 @@
+/* SAAS FORM INPUT STYLING */
+.saas-form-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 3rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Target all Django-rendered inputs */
+.saas-form-card input[type="text"],
+.saas-form-card input[type="number"],
+.saas-form-card input[type="email"],
+.saas-form-card textarea,
+.saas-form-card select {
+    display: block;
+    width: 100%;
+    background-color: #ffffff !important;
+    border: 1px solid #e5e7eb !important; /* Clean, visible border */
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important;
+    color: #111827 !important; /* High contrast text */
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* Active/Focus State */
+.saas-form-card input:focus,
+.saas-form-card textarea:focus {
+    border-color: #0061ff !important; /* Your brand Cobalt Blue */
+    box-shadow: 0 0 0 4px rgba(0, 97, 255, 0.1) !important;
+}
+
+/* Specific styling for the Description textarea */
+.saas-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Style the Image Upload button specifically */
+.saas-form-card input[type="file"] {
+    background: #f9fafb !important;
+    border: 2px dashed #e5e7eb !important;
+    padding: 10px !important;
+    border-radius: 8px !important;
+    cursor: pointer;
+}
+
+.saas-form-card input[type="file"]:hover {
+    border-color: #0061ff !important;
+}
+
+/* Label Styling */
+.saas-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #4b5563;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+/* staffApp/styles/add_product.css */
+
+.image-upload-wrapper {
+    width: 100%;
+    overflow: hidden; /* Prevents the long file path from stretching the card */
+    background: #f9fafb;
+    padding: 15px;
+    border: 2px dashed #e5e7eb;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.image-upload-wrapper:hover {
+    border-color: var(--primary);
+}
+
+/* Force the actual Django/HTML input to be responsive */
+.image-upload-wrapper input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal; /* Allows the "No file chosen" text to wrap if needed */
+    word-break: break-all;
+    font-size: 0.85rem;
+}
+/* PUBLISH PRODUCT BUTTON STYLING */
+.btn-primary-saas {
+    background-color: #0061ff !important; /* SaaS Cobalt Blue */
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 97, 255, 0.2);
+}
+
+.btn-primary-saas:hover {
+    background-color: #0056e0 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 97, 255, 0.3);
+}
+
+.btn-primary-saas:active {
+    transform: translateY(0);
+}

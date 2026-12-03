@@ -1,0 +1,66 @@
+/* DASHBOARD STYLING */
+.saas-page-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -1px;
+}
+
+/* INSIGHT CARDS */
+.insight-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.insight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.05);
+}
+
+.insight-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 12px;
+}
+
+.insight-number {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0;
+}
+
+/* ICON BOXES */
+.icon-box {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.25rem;
+}
+
+.icon-box.blue {
+    background: rgba(0, 97, 255, 0.1);
+    color: #0061ff;
+}
+
+.icon-box.cobalt {
+    background: rgba(17, 24, 39, 0.05);
+    color: #111827;
+}
+
+/* ACTION CARD */
+.saas-action-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    border-left: 4px solid #0061ff;
+}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>About Us | Time & Co</title>
+{% endblock %}
+
+{% block link %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'productsApp/styles/about.css' %}">
+{% endblock %}
+
+{% block hero %}
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-overlay">
+    <h1>About Time & Co</h1>
+    <p>Crafting timeless analog watches since day one</p>
+
+    <a href="/timeandco/shop/" class="btn btn-primary-modern mt-3">
+      Explore Collection
+    </a>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section class="about-section">
+  <div class="container">
+
+    <!-- STORY -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h3>Our Story</h3>
+        <p>
+          Time & Co was founded with a single vision — to bring elegance,
+          precision, and timeless craftsmanship back to analog watches.
+        </p>
+        <p>
+          In a fast-moving digital world, we believe true style never rushes.
+          Every piece we create reflects patience, heritage, and intention.
+        </p>
+
+        <a href="/timeandco/shop/" class="btn btn-outline-modern mt-2">
+          View Watches
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <img src="{% static 'images/about-story.jpg' %}"
+             class="img-fluid rounded shadow-soft"
+             alt="Watch craftsmanship">
+      </div>
+    </div>
+
+    <!-- PHILOSOPHY -->
+    <div class="row align-items-center mb-5 flex-md-row-reverse">
+      <div class="col-md-6">
+        <h3>Our Philosophy</h3>
+        <p>
+          A watch is more than a timekeeping device —
+          it is a statement of character, confidence, and legacy.
+        </p>
+        <p>
+          From classic dials to handcrafted leather straps,
+          our designs balance heritage aesthetics with modern precision.
+        </p>
+
+        <a href="/timeandco/contact/" class="btn btn-outline-modern mt-2">
+          Get in Touch
+        </a>
+      </div>
+
+      <div class="col-md-6">
+        <img src="{% static 'images/about-philosophy.jpg' %}"
+             class="img-fluid rounded shadow-soft"
+             alt="Luxury watch design">
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="value-box">
+          <h5>Precision</h5>
+          <p>High-quality movements ensuring accuracy and reliability.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="value-box">
+          <h5>Craftsmanship</h5>
+          <p>Premium materials, carefully assembled by skilled artisans.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="value-box">
+          <h5>Timeless Design</h5>
+          <p>Elegant designs that transcend trends and generations.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

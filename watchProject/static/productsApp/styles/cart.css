@@ -1,0 +1,87 @@
+/* Cart Card Styling */
+.cart-item-card {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-item-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.cart-img-box {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+}
+
+.cart-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1rem;
+}
+
+/* Stepper (Qty Control) */
+.qty-stepper {
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 4px;
+}
+
+.stepper-btn {
+    border: none;
+    background: none;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #64748b;
+    transition: background 0.2s;
+}
+
+.stepper-btn:hover {
+    background: #f1f5f9;
+    color: #000;
+}
+
+.cart-item-price {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #0061ff;
+}
+
+/* Summary Card */
+.summary-card {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    position: sticky;
+    top: 100px;
+}
+
+.btn-remove-item {
+    border: none;
+    background: none;
+    color: #94a3b8;
+    padding: 0;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.btn-remove-item:hover {
+    color: #ef4444;
+}
+
+.x-small { font-size: 0.75rem; }

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'productsApp/styles/home.css' %}">
+{% endblock %}
+
+{% block hero %}
+<section class="hero-home d-flex align-items-center">
+    <div class="container text-center">
+        <h1 class="hero-title">PRECISION IN MOTION</h1>
+        <p class="hero-subtitle">The 2026 Collection has arrived.</p>
+        <div class="mt-4">
+            <a href="{% url 'shop' %}" class="btn btn-gold-lg">EXPLORE COLLECTION</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section id="arrivals" class="py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <h2 class="display-5 gold-text">Latest Arrivals</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-lg-4 col-md-6">
+                <div class="watch-card">
+                    <div class="watch-img-container">
+                        {% if product.watch_image %}
+                            <img src="{{ product.watch_image.url }}" alt="{{ product.name }}">
+                        {% endif %}
+                        <div class="overlay">
+                            <a href="/view_details/{{product.id}}" style="text-decoration:none;">
+                                <span class="view-text">DISCOVER</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="watch-info p-4 text-center">
+                        <h5 class="watch-name" style="color:white;">{{ product.watch_name }}</h5>
+                        <p class="watch-material">{{ product.material }}</p>
+                        <p class="watch-price">₹{{ product.price }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">No watches found.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

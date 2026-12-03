@@ -1,0 +1,128 @@
+/* SAAS AUTH STYLES */
+:root {
+    --primary: #0061ff;
+    --primary-hover: #0056e0;
+    --bg-light: #f9fafb;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+body.saas-auth-bg {
+    background-color: var(--bg-light);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll on small screens */
+}
+
+/* Updated Brand Nav: Removing absolute positioning for mobile flow */
+.auth-brand-nav {
+    padding: 2rem 1.5rem;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.saas-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.saas-logo .dot {
+    color: var(--primary);
+}
+
+/* Wrapper: Changed to min-height for better mobile scrolling */
+.auth-wrapper {
+    min-height: calc(100vh - 80px); /* Adjusts for logo height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* Card Styling: Responsive width and padding */
+.saas-auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 2.5rem 1.5rem; /* Tighter padding for mobile by default */
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+}
+
+.saas-auth-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+    .saas-auth-card {
+        padding: 3.5rem; /* Larger padding for tablets and desktops */
+    }
+
+    .auth-brand-nav {
+        position: absolute; /* Return to top-left corner on desktop */
+        top: 40px;
+        left: 40px;
+        padding: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-brand-nav {
+        justify-content: center; /* Center logo on small phones */
+        padding: 1.5rem 0;
+    }
+
+    .saas-auth-title {
+        font-size: 1.5rem; /* Scale down text for small screens */
+    }
+}
+
+/* Form Controls & Buttons (Maintain SaaS Look) */
+.saas-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.saas-input {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    font-size: 16px !important; /* Prevents iOS auto-zoom */
+    transition: all 0.2s ease;
+}
+
+.saas-input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(0, 97, 255, 0.1) !important;
+}
+
+.btn-primary-saas {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary-saas:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}

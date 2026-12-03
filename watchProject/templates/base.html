@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chronos | Modern Timepieces{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{% static 'productsApp/styles/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="saas-theme">
+    <nav class="navbar navbar-expand-lg fixed-top modern-nav">
+    <div class="container">
+        <a class="navbar-brand" href="/">CHRONOS<span class="dot">.</span></a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+            <i class="bi bi-list fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navContent">
+            <ul class="navbar-nav mx-auto text-center">
+                <li class="nav-item">
+                    <a class="nav-link-saas" href="/shop/">COLLECTIONS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-saas" href="{% url 'my_orders' %}">MY ORDERS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link-saas" href="{% url 'cart' %}">CART</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions d-flex flex-column flex-lg-row align-items-center gap-2 mt-3 mt-lg-0">
+                {% if user.is_authenticated %}
+                    <div class="user-profile-box me-lg-3 text-center text-lg-start">
+                        <span class="user-label">USER</span>
+                        <span class="user-name">{{ user.username }}</span>
+                    </div>
+                    <a href="/auth/logout/" class="btn btn-link-modern">Logout</a>
+                {% else %}
+                    <a href="/auth/login/" class="btn btn-link-modern">Login</a>
+                {% endif %}
+
+                <a href="/shop/" class="btn btn-primary-saas w-100 w-lg-auto">Shop Now</a>
+
+                {% if user.is_staff %}
+                    <a href="{% url 'dashboard' %}" class="btn btn-success w-100 w-lg-auto" style="padding:10px 15px;">Dashboard</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+    {% block hero %}{% endblock %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="saas-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="footer-logo">CHRONOS.</h3>
+                    <p class="footer-bio">Reimagining the legacy of analog through a modern, digital-first lens.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-2">
+                    <h6>Product</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/shop/">Collections</a></li>
+                        <li><a href="{% url 'heritage' %}">Heritage</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'help' %}">Help Center</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom border-top pt-4 mt-5 d-flex justify-content-between">
+                <p>&copy; 2026 Chronos Inc.</p>
+                <p>Designed in Pune.</p>
+            </div>
+        </div>
+    </footer>
+{% block extra_js %}
+ {% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

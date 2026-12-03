@@ -1,0 +1,162 @@
+/* STAFF PORTAL THEME */
+:root {
+    --primary: #0061ff;
+    --bg-staff: #f3f4f6;
+    --text-main: #111827;
+    --border: #e5e7eb;
+}
+
+body.staff-bg {
+    background-color: var(--bg-staff);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* NAVBAR STYLING */
+.staff-nav {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+    /* FIX: High z-index ensures the navbar stays on top of content */
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: var(--text-main) !important;
+    letter-spacing: -1px;
+}
+
+.staff-badge {
+    background: var(--text-main);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.nav-link {
+    color: var(--text-main) !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.5rem 1.2rem !important;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* LOGOUT BUTTON */
+.btn-logout-saas {
+    background: #fff;
+    border: 1px solid #fee2e2;
+    color: #dc2626;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.btn-logout-saas:hover {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* CONTENT WRAPPER */
+.staff-content-wrapper {
+    margin-top: 120px; /* Increased from 100px to clear the overlapping area */
+    padding-bottom: 50px;
+    position: relative;
+    z-index: 1; /* Ensures content stays below the navbar level */
+}
+
+/* CUSTOM ALERTS */
+.alert {
+    border-radius: 12px;
+    font-weight: 500;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* delete product confirmation */
+.warning-icon-box {
+    width: 80px;
+    height: 80px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.delete-confirm-card {
+    margin-top: 50px;
+    border: 1px solid #e5e7eb !important;
+}
+
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+/* CHANGE: Allow wrapping for descriptions, but keep IDs and Prices on one line */
+.table td, .table th {
+    font-size: 0.8rem; /* Makes text smaller to fit sections */
+    padding: 8px 4px !important; /* Tightens the vertical space */
+    vertical-align: middle;
+}
+
+/* Keep critical columns from breaking into two lines */
+.table td:nth-child(2), /* ID */
+.table td:nth-child(4) { /* Price */
+    white-space: nowrap;
+}
+
+/* Allow the Description and Name to wrap so the table stays narrow */
+.table td:nth-child(3), /* Name */
+.table td:nth-child(7) { /* Description */
+    white-space: normal;
+    min-width: 120px;
+    max-width: 200px;
+}
+td {
+    white-space: nowrap; /* Keeps IDs and Prices on one line */
+}
+
+.img-thumbnail {
+    width: 50px !important; /* Smaller image for a smaller table */
+    height: 50px !important;
+    object-fit: cover;
+}
+.text-truncate {
+    white-space: normal !important;
+    word-break: break-word;
+}
+
+/* base.css */
+
+/* Force the table to respect your widths */
+.table-modern-compact {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Reduce horizontal padding significantly */
+.table-modern-compact th,
+.table-modern-compact td {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    font-size: 0.8rem;
+    word-wrap: break-word; /* Prevents long words from pushing the width */
+}
+
+/* Define narrow widths for small data columns */

@@ -1,0 +1,41 @@
+{% extends "staffApp/base.html" %}
+{% load static %}
+
+{% block title %}Manage Users | CHRONOS Staff{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h2 class="mb-4 text-center fw-bold text-dark">Platform Users</h2>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-sm table-hover align-middle text-center mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="py-3">User ID</th>
+                    <th class="py-3">Username</th>
+                    <th class="py-3">Email Address</th>
+                    <th class="py-3">Role / Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td class="fw-bold">#{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        {% if user.is_superuser %}
+                            <span class="badge bg-danger rounded-pill px-3">Admin</span>
+                        {% elif user.is_staff %}
+                            <span class="badge bg-primary rounded-pill px-3">Staff</span>
+                        {% else %}
+                            <span class="badge bg-secondary rounded-pill px-3">User</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

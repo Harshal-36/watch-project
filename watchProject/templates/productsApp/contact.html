@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Us | CHRONOS{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'productsApp/styles/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="saas-contact-wrapper">
+    <div class="container py-5 mt-5">
+        <div class="text-center mb-5 pt-4">
+            <span class="badge-saas mb-3">CONCIERGE</span>
+            <h1 class="display-4 fw-bold saas-title">Get in Touch</h1>
+            <p class="saas-subtitle mx-auto">Our team is available for any inquiries regarding our timepieces.</p>
+        </div>
+
+        <div class="row g-5 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="saas-info-card h-100">
+                    <div class="info-group mb-5">
+                        <h6 class="info-label">OFFICE</h6>
+                        <p class="info-text">123 Horology Lane,<br>Craftsman District, Pune 411001</p>
+                    </div>
+
+                    <div class="info-group mb-5">
+                        <h6 class="info-label">INQUIRIES</h6>
+                        <p class="info-text mb-1">Email: <span class="fw-bold text-dark">concierge@chronos.com</span></p>
+                        <p class="info-text">Phone: <span class="fw-bold text-dark">+91 (20) 2345 6789</span></p>
+                    </div>
+
+                    <div class="info-group">
+                        <h6 class="info-label">OPERATING HOURS</h6>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="info-text">Mon — Fri</span>
+                            <span class="info-text fw-bold">09:00 – 18:00</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="info-text">Saturday</span>
+                            <span class="info-text fw-bold">10:00 – 14:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="saas-form-container">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label saas-label">FULL NAME</label>
+                                <input type="text" name="name" class="form-control saas-input" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label saas-label">EMAIL ADDRESS</label>
+                                <input type="email" name="email" class="form-control saas-input" placeholder="name@company.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label saas-label">SUBJECT</label>
+                                <input type="text" name="subject" class="form-control saas-input" placeholder="How can we help?">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label saas-label">MESSAGE</label>
+                                <textarea name="message" rows="5" class="form-control saas-input" placeholder="Tell us more about your inquiry..." required></textarea>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary-saas w-100 py-3">SEND MESSAGE</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    // Check if the Django view sent the show_popup flag as True
+    {% if show_popup %}
+        // This creates the browser alert popup
+        alert("Your response has been sent successfully!");
+
+        // This line only runs AFTER the user clicks "OK" in the alert box
+        window.location.href = "{% url 'home' %}";
+    {% endif %}
+</script>
+{% endblock %}

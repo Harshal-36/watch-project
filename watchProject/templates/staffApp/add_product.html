@@ -1,0 +1,68 @@
+{% extends "staffApp/base.html" %}
+{% load static %}
+
+{% block title %}Add New Timepiece | CHRONOS Staff{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'staffApp/styles/add_product.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex align-items-center mb-4" >
+            <a href="{% url 'manage_products' %}" class="btn btn-back me-3">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <h2 class="saas-page-title mt-0" >Add New Product</h2>
+        </div>
+
+        <div class="saas-form-card">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <label class="form-label saas-label">WATCH NAME</label>
+                        {{form.watch_name}}
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label saas-label">PRICE (₹)</label>
+                        {{form.price}}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label saas-label">MATERIAL</label>
+                        {{form.material}}
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label saas-label">WARRANTY (YEARS)</label>
+                        {{form.warranty}}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label saas-label">PRODUCT DESCRIPTION</label>
+                        {{form.description}}
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label saas-label">WATCH IMAGE</label>
+                        <div class="image-upload-wrapper">
+                            {{form.watch_image}}
+                            <p class="small text-muted mt-2 mb-0">Accepted formats: JPG, PNG, WEBP. Max size 5MB.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-5">
+                        <button type="submit" class="btn btn-primary-saas w-100 py-3">
+                            <i class="bi bi-cloud-upload me-2"></i> PUBLISH PRODUCT
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

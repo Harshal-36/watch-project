@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Details | CHRONOS{% endblock %}
+
+{% block content %}
+<div class="container my-5 pt-5">
+    
+    {% if messages %}
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-10">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show border-0 shadow-sm rounded-4 p-3" role="alert" 
+                     style="background-color: #f0fdf4; color: #166534; border-left: 5px solid #16a34a !important;">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+                        <div>
+                            <strong class="d-block">Success!</strong>
+                            <span class="small">{{ message }}</span>
+                        </div>
+                        <button type="button" class="btn-close shadow-none" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row justify-content-center g-4">
+        <div class="col-lg-10">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 pb-3 border-bottom">
+                <div>
+                    <h2 class="fw-800 saas-page-title mb-1">Order #{{ order.id }}</h2>
+                    <p class="text-muted small mb-0">Placed on {{ order.created_at|date:"F d, Y" }} at {{ order.created_at|time:"H:i" }}</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <span class="badge rounded-pill px-3 py-2 {% if order.status == 'Pending' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                        Status: {{ order.status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 bg-light rounded-4 p-4 h-100">
+                        <h6 class="fw-bold text-uppercase small text-muted mb-3">Shipping Address</h6>
+                        <p class="fw-bold mb-1">{{ order.full_name }}</p>
+                        <p class="text-muted small mb-3">
+                            {{ order.address }}<br>
+                            {{ order.city }}, {{ order.pincode }}<br>
+                            Phone: {{ order.phone }}
+                        </p>
+                        
+                        <h6 class="fw-bold text-uppercase small text-muted mb-2">Payment</h6>
+                        <p class="small mb-0"><i class="bi bi-credit-card me-2"></i>{{ order.payment_method }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="p-4 border-bottom bg-white">
+                            <h6 class="mb-0 fw-bold">Order Items</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            {% for item in order.items.all %}
+                            <div class="d-flex align-items-center p-3 border-bottom">
+                                <img src="{{ item.product.watch_image.url }}" class="rounded-3 border" style="width: 70px; height: 70px; object-fit: cover;">
+                                <div class="ms-3 flex-grow-1">
+                                    <h6 class="mb-0 small fw-bold">{{ item.product.watch_name }}</h6>
+                                    <p class="text-muted x-small mb-0">Qty: {{ item.quantity }}</p>
+                                </div>
+                                <span class="fw-bold text-primary">${{ item.price }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="p-4 bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0 fw-bold">Total Amount Paid</span>
+                                <span class="h4 mb-0 fw-bold text-primary">${{ order.total_amount }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if order.status == 'Pending' %}
+                    <div class="mt-4 text-end">
+                          <a href="{% url 'cancel_order' order.id %}"
+                               class="btn btn-outline-danger px-4 py-2 rounded-3 fw-bold small"
+                               onclick="return confirm('Are you sure you want to cancel Order #{{ order.id }}?');">
+                               <i class="bi bi-x-circle me-2"></i> Cancel Order
+                          </a>
+                        <p class="x-small text-muted mt-2 italic">* Orders can only be cancelled while in "Pending" status.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mt-5 text-center">
+                <a href="{% url 'home' %}" class="btn btn-link text-decoration-none text-dark fw-bold">
+                    <i class="bi bi-arrow-left me-2"></i> Back to Collections
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

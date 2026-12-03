@@ -1,0 +1,118 @@
+/* Hero Section Styling */
+.hero-home {
+    height: 85vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&q=80&w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    color: white;
+}
+
+.hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    opacity: 0.8;
+}
+
+.btn-gold-lg {
+    background: #C5A059;
+    color: #000;
+    padding: 15px 40px;
+    border-radius: 0;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-gold-lg:hover {
+    background: #e0b665;
+    transform: scale(1.05);
+}
+
+/* Section Header */
+.title-underline {
+    width: 60px;
+    height: 2px;
+    background: #C5A059;
+    margin: 15px auto;
+}
+
+/* NEW Watch Card Design */
+.watch-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.4s ease;
+}
+
+.watch-img-container {
+    height: 350px;
+    overflow: hidden;
+    position: relative;
+}
+
+.watch-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s ease;
+}
+
+.watch-card:hover {
+    border-color: #C5A059;
+}
+
+.watch-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay Effect */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.watch-card:hover .overlay {
+    opacity: 1;
+}
+
+.view-text {
+    border: 1px solid white;
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* Typography */
+.watch-name {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.watch-material {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.watch-price {
+    color: #C5A059;
+    font-weight: 600;
+    font-size: 1.2rem;
+}

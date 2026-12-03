@@ -1,0 +1,45 @@
+/* Checkout Specific Styles */
+.checkout-section h5 {
+    letter-spacing: -0.5px;
+}
+
+.payment-card {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-card:hover {
+    background-color: #f8fafc;
+}
+
+.form-check-input:checked + .form-check-label {
+    font-weight: 700;
+}
+
+.form-check-input:checked ~ .payment-card {
+    border-color: var(--primary) !important;
+    background-color: rgba(0, 97, 255, 0.05);
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+.order-summary-box {
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+}
+
+/* Mobile Tweak */
+@media (max-width: 991px) {
+    .order-summary-box {
+        position: static !important;
+        margin-bottom: 2rem;
+    }
+    
+    /* Move summary above form on mobile */
+    .row {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+}

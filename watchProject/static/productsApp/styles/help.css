@@ -1,0 +1,73 @@
+/* HELP PAGE WRAPPER */
+.saas-help-hero {
+    background: var(--bg-soft);
+    padding: 100px 0 60px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.saas-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+}
+
+.saas-subtitle {
+    color: var(--text-muted);
+    max-width: 600px;
+    font-size: 1.1rem;
+}
+
+.badge-saas {
+    background: rgba(0, 97, 255, 0.1);
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* FAQ CARDS */
+.section-saas-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.faq-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    transition: all 0.3s ease;
+}
+
+.faq-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.faq-question {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.faq-answer {
+    color: var(--text-muted);
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+/* CTA SECTION */
+.cta-inner-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.cta-inner-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
